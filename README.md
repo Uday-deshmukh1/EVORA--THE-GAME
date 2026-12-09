@@ -11,10 +11,14 @@ This repository is the honest first chapter of that journey: an offline, mobile-
 ## Play it
 
 - **Browser:** double-click [`PLAY-EVORA.cmd`](PLAY-EVORA.cmd), or run `npm start` and open `http://localhost:4173`.
-- **Android test build:** [download `EVORA-test.apk`](releases/EVORA-test.apk). It is 
+- **Android test build:** **[⬇️ Download EVORA APK directly](https://github.com/Uday-deshmukh1/EVORA--THE-GAME/raw/main/releases/EVORA-test.apk?download=1)** · [open APK file page](https://github.com/Uday-deshmukh1/EVORA--THE-GAME/blob/main/releases/EVORA-test.apk). On mobile, tap the direct download link and choose Download/Open when Android asks. It is debug-signed for testing and has not been tested on a physical device yet.
 - **Screenshots:** [desktop title](test-results/desktop-home.png), [desktop investigation](test-results/desktop-game.png), [phone investigation](test-results/mobile-game.png), [case closed](test-results/case-closed.png).
 
 The browser version is completely offline after it loads. There are no accounts, analytics, advertisements, purchases, or remote assets. Progress is saved on the device.
+
+## Download the Android game
+
+If the big link above does not start automatically on your phone, open the APK file page and tap the download icon in the file viewer. The direct URL points to the binary itself, not the source-code ZIP.
 
 ## The night shift
 
@@ -52,3 +56,5 @@ Concept, direction, testing, and persistence: **Uday Deshmukh**.
 Built with HTML, CSS, JavaScript, Canvas, Capacitor, and a lot of late-night detective energy—with GPT as a development collaborator.
 
 This is an early build, shared openly so the next chapter can be better than the first.
+
+
