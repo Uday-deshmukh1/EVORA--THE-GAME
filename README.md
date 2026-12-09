@@ -11,7 +11,7 @@ This repository is the honest first chapter of that journey: an offline, mobile-
 ## Play it
 
 - **Browser:** double-click [`PLAY-EVORA.cmd`](PLAY-EVORA.cmd), or run `npm start` and open `http://localhost:4173`.
-- **Android test build:** [download `EVORA-test.apk`](releases/EVORA-test.apk). It is debug-signed for testing and has not been tested on a physical device yet.
+- **Android test build:** [download `EVORA-test.apk`](releases/EVORA-test.apk). It is 
 - **Screenshots:** [desktop title](test-results/desktop-home.png), [desktop investigation](test-results/desktop-game.png), [phone investigation](test-results/mobile-game.png), [case closed](test-results/case-closed.png).
 
 The browser version is completely offline after it loads. There are no accounts, analytics, advertisements, purchases, or remote assets. Progress is saved on the device.
