@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EVORA After Hours</string>
+    <string name="title_activity_main">EVORA After Hours</string>
+    <string name="package_name">com.evora.afterhours</string>
+    <string name="custom_url_scheme">com.evora.afterhours</string>
+</resources>

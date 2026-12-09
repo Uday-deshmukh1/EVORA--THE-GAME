@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const root='android/app/src/main/';
+await mkdir(root+'res/drawable',{recursive:true});
+const vector=`<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#D8F56C" android:pathData="M30,28h48v11H43v10h28v11H43v10h35v11H30z"/><path android:fillColor="#3BC4BB" android:pathData="M77,22L62,86h6l15,-64z"/></vector>`;
+await writeFile(root+'res/drawable/evora_foreground.xml',vector);
+await writeFile(root+'res/drawable/evora_background.xml','<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#080F18"/></shape>');
+for(const name of ['ic_launcher','ic_launcher_round'])await writeFile(root+`res/mipmap-anydpi-v26/${name}.xml`,'<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/evora_background"/><foreground android:drawable="@drawable/evora_foreground"/><monochrome android:drawable="@drawable/evora_foreground"/></adaptive-icon>');
+let manifest=await readFile(root+'AndroidManifest.xml','utf8');manifest=manifest.replace('android:allowBackup="true"','android:allowBackup="false"');await writeFile(root+'AndroidManifest.xml',manifest);
+let styles=await readFile(root+'res/values/styles.xml','utf8');styles=styles.replace('<item name="android:background">@drawable/splash</item>','<item name="windowSplashScreenBackground">#080F18</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/evora_foreground</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>');await writeFile(root+'res/values/styles.xml',styles);
+console.log('EVORA adaptive icon and splash installed; cloud backup disabled.');
