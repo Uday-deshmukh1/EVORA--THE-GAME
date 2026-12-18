@@ -1,4 +1,4 @@
-﻿import {rng} from './engine.js';
+import {rng} from './engine.js';
 export function createCity(canvas,onVisit){
  const ctx=canvas.getContext('2d'),r=rng(82),keys=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let w=innerWidth,h=innerHeight,scale=1,ox=0,oy=0,playing=false,last=0,clock=0,selected=-1,markers=[];
@@ -25,7 +25,7 @@ export function createCity(canvas,onVisit){
   const glow=ctx.createRadialGradient(w*.74,h*.45,0,w*.74,h*.45,w*.65);glow.addColorStop(0,'#163b4855');glow.addColorStop(1,'#080f1800');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   tile(-1,-1,13,'#101f2b');
   for(let x=0;x<11;x++)for(let y=0;y<11;y++){tile(x,y,.98,(x===5||y===5||x===9||y===9)?'#0b1521':'#1b2b37');if(x===5||x===9)line(project(x+.5,y+.1),project(x+.5,y+.4),'#c1c3a940',1.5);if(y===5||y===9)line(project(x+.1,y+.5),project(x+.4,y+.5),'#c1c3a940',1.5);}
-  // Wet street reflections and passing cars are deterministic local animation.
+
   for(let i=0;i<9;i++){const y=(clock*(reduced?0:.6)+i*1.55)%11;const x=i%2?5.22:9.18;tile(x,y,.32,i%3===0?'#ad627955':'#54cec644');box(x,y,.29,8,['#7d929c','#354b5e','#20384b']);const p=project(x+.3,y+.3,6);ctx.fillStyle='#f6e7a8';ctx.fillRect(p.x-2,p.y,4,2);}
   const drawables=buildings.map(b=>({order:b.x+b.y,draw:()=>{
    const cs=tones[b.tone];box(b.x,b.y,.8,b.z,cs);box(b.x+.18,b.y+.2,.3,b.z+9,['#34495a','#203340','#152633']);
@@ -40,4 +40,3 @@ export function createCity(canvas,onVisit){
  requestAnimationFrame(frame);
  return{setPlaying(v){playing=v;keys.clear();},visit(i){selected=i;player.x=spots[i].x;player.y=spots[i].y;},clear(){keys.clear();}};
 }
-

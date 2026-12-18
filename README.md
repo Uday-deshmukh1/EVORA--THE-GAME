@@ -2,7 +2,6 @@
 
 > **Bad alibis. Good instincts.**
 
-![EVORA desktop title screen](test-results/desktop-home.png)
 
 EVORA began with a childhood-sized idea: *what if I could make my own game?* I did not have a studio, a warehouse of artists, or a giant production budget. I had curiosity, a laptop, and an AI collaborator. With GPT helping turn sketches of ideas into working systems, that first idea became a real playable mystery game.
 
@@ -12,7 +11,6 @@ This repository is the honest first chapter of that journey: an offline, mobile-
 
 - **Browser:** double-click [`PLAY-EVORA.cmd`](PLAY-EVORA.cmd), or run `npm start` and open `http://localhost:4173`.
 - **Android test build:** **[⬇️ Download EVORA APK directly](https://github.com/Uday-deshmukh1/EVORA--THE-GAME/raw/main/releases/EVORA-test.apk?download=1)** · [open APK file page](https://github.com/Uday-deshmukh1/EVORA--THE-GAME/blob/main/releases/EVORA-test.apk). On mobile, tap the direct download link and choose Download/Open when Android asks. It is debug-signed for testing and has not been tested on a physical device yet.
-- **Screenshots:** [desktop title](test-results/desktop-home.png), [desktop investigation](test-results/desktop-game.png), [phone investigation](test-results/mobile-game.png), [case closed](test-results/case-closed.png).
 
 The browser version is completely offline after it loads. There are no accounts, analytics, advertisements, purchases, or remote assets. Progress is saved on the device.
 
@@ -26,7 +24,6 @@ You are the newest detective in EVORA’s Offline Detective Division. A spotligh
 
 Visit three locations, solve three different puzzles, collect the evidence, compare it with four suspect profiles, and accuse the one person whose story survives every clue. The suspects are funny, overconfident, and very committed to explaining themselves.
 
-![EVORA investigation on a phone](test-results/mobile-game.png)
 
 ## What is generated
 
@@ -36,7 +33,8 @@ The current release is a stylized isometric 2.5D prototype. “Infinite levels�
 
 ## Build and verify
 
-    npm install
+    npm ci
+    npx playwright install chromium
     npm test
     npm run test:browser
     npm run build
@@ -57,4 +55,18 @@ Built with HTML, CSS, JavaScript, Canvas, Capacitor, and a lot of late-night det
 
 This is an early build, shared openly so the next chapter can be better than the first.
 
+## Source map
 
+| Path | Responsibility |
+| --- | --- |
+| `src/engine.js` | Seeded case generation and puzzle rules |
+| `src/app.js` | Player interaction, progress and interface state |
+| `src/city.js` | Canvas city presentation |
+| `src/style.css` | Desktop and mobile layout |
+| `scripts/serve.mjs` | Local browser server |
+| `scripts/build.mjs` | Browser build preparation |
+| `tests/engine.test.mjs` | Case generation and game-rule regression tests |
+| `tests/browser.mjs` | Browser playthrough and layout checks |
+| `android/` | Capacitor Android wrapper |
+
+Browser-test screenshots are generated locally under `test-results/`, which is ignored by Git. Run the browser checks to create them; repository documentation does not depend on those untracked images.
